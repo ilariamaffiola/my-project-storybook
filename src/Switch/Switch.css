@@ -1,0 +1,38 @@
+.switch {
+  width: 50px;
+  height: 26px;
+  background: #ccc;
+  border-radius: 50px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  display: inline-block;
+}
+
+.switch.on {
+  background: cornflowerblue; /* verde di default */
+}
+
+.switch.red.on {
+  background: var(--color-red-5); /* rosso */
+}
+
+.switch.pink.on {
+  background: var(--color-pink-8); /* rosa */
+}
+
+.switch .thumb {
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.switch.on .thumb {
+  left: 26px; /* sposta il pallino a destra */
+}

@@ -1,0 +1,17 @@
+form{
+    display: flex;
+    border: 1px solid var(--color-gray-15);
+    border-radius: var(--spacing-md);
+    padding: var(--spacing-xs);
+}
+
+form, input{
+    background-color: var(--color-gray-2);
+}
+input{
+    border: none;
+}
+
+:where(input):focus{
+    outline: none;
+}
