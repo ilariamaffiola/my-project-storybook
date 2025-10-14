@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Switch } from "../Switch/Switch";
 
@@ -17,15 +17,30 @@ type Story = StoryObj<typeof meta>;
 
 export const DefaultSwitch: Story = {
   render: (args) => {
-    const [checked, setChecked] = useState(false);
+    const [checked, setChecked] = useState<boolean>(!!args.checked);
+
+    useEffect(() => {
+      setChecked(!!args.checked);
+    }, [args.checked]);
     return <Switch {...args} checked={checked} onChange={setChecked} />;
   },
   args: {
     variant: "default",
+    disabled: false,
+    checked: false,
+  },
+  argTypes: {
+    variant: {
+      control: "radio",
+      options: ["default", "primary", "danger", "custom"],
+    },
+    disabled: {
+      control: "boolean",
+    },
   },
 };
 
-const variants: Array<"default" | "red" | "pink"> = ["default", "red", "pink"];
+const variants: Array<"default" | "primary" | "danger" | "custom"> = ["default", "primary", "danger", "custom"];
 
 export const AllSwitches: Story = {
   render: () => {
@@ -42,6 +57,7 @@ export const AllSwitches: Story = {
         {variants.map((variant, index) => (
           <div key={variant} style={{ textAlign: "center" }}>
             <Switch
+              ariaLabel={variant}
               variant={variant}
               checked={states[index]}
               onChange={() => toggleSwitch(index)}
@@ -53,5 +69,12 @@ export const AllSwitches: Story = {
     );
   },
 };
+
+export const Disabled: Story = {
+  render: () => (
+    <Switch variant="default" checked={false} disabled onChange={() => {}} />
+  ),
+};
+
 
 

@@ -7,7 +7,9 @@ type SearchBarProps = {
   onSearch: (value: string) => void;
   IconPosition?: "left" | "right";
   className?: string;
-  icon?: keyof typeof Icon; // permette di passare qualsiasi icona da react-feather
+  icon?: keyof typeof Icon; 
+  value?: string;
+  disabled?: boolean;
 };
 
 export const SearchBar: React.FC<SearchBarProps> = ({
@@ -16,15 +18,24 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   className = "",
   IconPosition = "right",
   icon = "Search",
+  value: initialValue = "",
+  disabled = false,
 }) => {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(initialValue);
+  const [hasError, setHasError] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if(!value.trim()){
+      setHasError(true);
+      return;
+    }
+    setHasError(false);
     onSearch(value);
+    setValue("");
   };
 
-  const IconComponent = icon ? (Icon as Record<string, React.FC<any>>)[icon] : null;
+  const IconComponent = icon && Icon[icon] ? Icon[icon] : null;
 
   return (
     <form className={`search-bar ${className}`} onSubmit={handleSubmit}>
@@ -40,6 +51,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         value={value}
         placeholder={placeholder}
         onChange={(e) => setValue(e.target.value)}
+        aria-label={placeholder}
+        aria-invalid={hasError}
+        disabled={disabled}
       />
 
       {IconComponent && IconPosition === "right" && (

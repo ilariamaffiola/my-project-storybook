@@ -115,10 +115,10 @@ export const Primary: Story = {
                Per questo box abbiamo usato: {" "}
             <ClickToCopy value="var(--color-neutral-bcg)">
                 --color-neutral-bcg
-            </ClickToCopy>,
+            </ClickToCopy>
             <ClickToCopy value="var(--color-neutral-text)">
                 --color-neutral-text
-            </ClickToCopy> e
+            </ClickToCopy>
             <ClickToCopy value="var(--color-neutral-accent)">
                 --color-neutral-accent
             </ClickToCopy> 
@@ -133,10 +133,10 @@ export const Primary: Story = {
                Per questo box abbiamo usato: {" "}
             <ClickToCopy value="var(--color-positive-bcg)">
                 --color-positive-bcg
-            </ClickToCopy>,
+            </ClickToCopy>
             <ClickToCopy value="var(--color-positive-text)">
                 --color-positive-text
-            </ClickToCopy> e
+            </ClickToCopy>
             <ClickToCopy value="var(--color-positive-accent)">
                 --color-positive-accent
             </ClickToCopy> 
@@ -151,7 +151,7 @@ export const Primary: Story = {
                Per questo box abbiamo usato: {" "}
             <ClickToCopy value="var(--color-negative-bcg)"> 
                 --color-negative-bcg
-            </ClickToCopy>,
+            </ClickToCopy>
             <ClickToCopy value="var(--color-negative-text)">
                 --color-negative-text
             </ClickToCopy>

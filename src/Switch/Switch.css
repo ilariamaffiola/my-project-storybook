@@ -5,20 +5,58 @@
   border-radius: 50px;
   position: relative;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, opacity 0.3s ease;
   display: inline-block;
+  outline: none;
 }
+
+
 
 .switch.on {
   background: cornflowerblue; /* verde di default */
 }
 
-.switch.red.on {
+.switch.primary.on,
+.switch.primary[data-checked="true"] {
+  background: cornflowerblue; /* blu di default */
+}
+
+.switch.red.on ,
+.switch.danger[data-checked="true"] {
   background: var(--color-red-5); /* rosso */
 }
 
-.switch.pink.on {
+.switch.custom.on,
+.switch.custom[data-checked="true"]{
   background: var(--color-pink-8); /* rosa */
+}
+
+.switch.primary.off,
+.switch.primary[data-checked="false"] {
+  background: #dbeafe; /* light-blue off */
+}
+
+.switch.danger[data-checked="false"] {
+  background: #fee2e2;
+}
+.switch.custom.off,
+.switch.custom[data-checked="false"] {
+  background: #fde6f2;
+}
+
+.switch:not(.disabled):hover {
+  filter: brightness(1.1);
+}
+
+.switch:focus-visible {
+  outline: 2px solid cornflowerblue;
+  outline-offset: 2px;
+}
+
+.switch.disabled{
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .switch .thumb {
@@ -29,10 +67,15 @@
   position: absolute;
   top: 2px;
   left: 2px;
-  transition: left 0.3s ease;
+  transition: left 0.3s ease, transform 0.2s ease;
   box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
-.switch.on .thumb {
-  left: 26px; /* sposta il pallino a destra */
+.switch.on .thumb,
+.switch[data-checked="true"] .thumb {
+  left: 26px;
+}
+
+.switch:not(.disabled):active .thumb {
+  transform: scale(0.95);
 }
