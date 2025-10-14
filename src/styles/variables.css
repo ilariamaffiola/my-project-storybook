@@ -108,16 +108,16 @@
 
 
 --color-positive-bcg: light-dark(var(--color-green-1),(--color-green-12));
---color-positive-text:light-dark(var(--color-green-11), var(--color-green-3)) ;
+--color-positive-text:light-dark(var(--color-green-13), var(--color-green-2)) ;
 --color-positive-accent:light-dark(var(--color-green-6), var(--color-gray-8)) ;
     
 --color-negative-bcg:light-dark(var(--color-red-1), var(--color-red-12)) ;
---color-negative-text:light-dark(var(--color-red-9), var(--color-red-3)) ;
+--color-negative-text:light-dark(var(--color-red-13), var(--color-red-2)) ;
 --color-negative-accent:light-dark(var(--color-red-6), var(--color-red-8)) ;
 
 --color-neutral-bcg:light-dark(var(--color-gray-0), var(--color-gray-12));
---color-neutral-text:light-dark(var(--color-gray-12), var(--color-gray-1)) ;
+--color-neutral-text:light-dark(var(--color-gray-15), var(--color-gray-1)) ;
 --color-neutral-accent:light-dark(var(--color-gray-7), var(--color-gray-5)) ;
 
-
+--color-focus-ring: var(var(--color-green-6));
 }
